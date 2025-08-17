@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BerksİpFinder 🌍</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(270deg, #4e54c8, #8f94fb, #1c92d2, #f2fcfe);
+    background-size: 800% 800%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    color: #fff;
+  }
+
+  @keyframes gradientBG {
+    0% {background-position:0% 50%}
+    50% {background-position:100% 50%}
+    100% {background-position:0% 50%}
+  }
+
+  header {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0,0,0,0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  .lang-menu {
+    position: relative;
+  }
+
+  .lang-button {
+    background: #222;
+    border: none;
+    padding: 8px 12px;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .lang-options {
+    display: none;
+    position: absolute;
+    top: 45px;
+    right: 0;
+    background: rgba(0,0,0,0.8);
+    border-radius: 8px;
+    overflow: hidden;
+    flex-direction: column;
+    width: 150px;
+  }
+
+  .lang-options button {
+    background: none;
+    border: none;
+    color: #fff;
+    padding: 10px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .lang-options button:hover {
+    background: #444;
+  }
+
+  .container {
+    margin-top: 80px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+  }
+
+  .search-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .search-bar input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+  }
+
+  .search-bar button {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #222;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .search-bar button:hover {
+    background: #444;
+  }
+
+  .results {
+    margin-top: 20px;
+    background: rgba(0,0,0,0.4);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">🌍 BerksİpFinder</div>
+    <div class="lang-menu">
+      <button class="lang-button">🌐 Language</button>
+      <div class="lang-options" id="langOptions">
+        <button onclick="setLang('tr')">🇹🇷 Türkçe</button>
+        <button onclick="setLang('en')">🇺🇸 English</button>
+        <button onclick="setLang('fr')">🇫🇷 Français</button>
+        <button onclick="setLang('de')">🇩🇪 Deutsch</button>
+        <button onclick="setLang('es')">🇪🇸 Español</button>
+        <button onclick="setLang('ru')">🇷🇺 Русский</button>
+        <button onclick="setLang('ar')">🇸🇦 العربية</button>
+        <button onclick="setLang('cn')">🇨🇳 中文</button>
+        <button onclick="setLang('jp')">🇯🇵 日本語</button>
+        <button onclick="setLang('pt')">🇧🇷 Português</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2 id="titleText">IP Finder</h2>
+    <div class="search-bar">
+      <input type="text" id="ipInput" placeholder="Enter IP address...">
+      <button onclick="searchIP()">🔍 Search</button>
+      <button onclick="myIP()">📍 My IP</button>
+    </div>
+    <div class="results" id="results">Results will appear here...</div>
+  </div>
+
+<script>
+  // Dil menüsü toggle
+  document.querySelector(".lang-button").addEventListener("click", () => {
+    document.getElementById("langOptions").style.display =
+      document.getElementById("langOptions").style.display === "flex" ? "none" : "flex";
+  });
+
+  // Dil seçimi
+  function setLang(lang) {
+    const texts = {
+      tr: { title: "IP Bulucu", search: "Ara", myip: "Benim IP" },
+      en: { title: "IP Finder", search: "Search", myip: "My IP" },
+      fr: { title: "Chercheur d'IP", search: "Chercher", myip: "Mon IP" },
+      de: { title: "IP Finder", search: "Suchen", myip: "Meine IP" },
+      es: { title: "Buscador de IP", search: "Buscar", myip: "Mi IP" },
+      ru: { title: "Поиск IP", search: "Искать", myip: "Мой IP" },
+      ar: { title: "مكتشف IP", search: "ابحث", myip: "عنواني" },
+      cn: { title: "IP 查找器", search: "搜索", myip: "我的IP" },
+      jp: { title: "IPファインダー", search: "検索", myip: "マイIP" },
+      pt: { title: "Localizador de IP", search: "Buscar", myip: "Meu IP" },
+    };
+    document.getElementById("titleText").textContent = texts[lang].title;
+    document.querySelectorAll(".search-bar button")[0].textContent = "🔍 " + texts[lang].search;
+    document.querySelectorAll(".search-bar button")[1].textContent = "📍 " + texts[lang].myip;
+    document.getElementById("langOptions").style.display = "none";
+  }
+
+  // IP arama
+  async function searchIP() {
+    let ip = document.getElementById("ipInput").value;
+    if (!ip) return alert("Please enter an IP address!");
+    let res = await fetch(`https://ipapi.co/${ip}/json/`);
+    let data = await res.json();
+    displayResults(data);
+  }
+
+  // Kendi IP'sini bulma
+  async function myIP() {
+    let res = await fetch("https://ipapi.co/json/");
+    let data = await res.json();
+    displayResults(data);
+  }
+
+  function displayResults(data) {
+    document.getElementById("results").innerHTML = `
+      <strong>IP:</strong> ${data.ip} <br>
+      <strong>Ülke:</strong> ${data.country_name} (${data.country_code}) <br>
+      <strong>Region:</strong> ${data.region} <br>
+      <strong>Şehir:</strong> ${data.city} <br>
+      <strong>ISP:</strong> ${data.org} <br>
+    `;
+  }
+</script>
+</body>
+</html>
